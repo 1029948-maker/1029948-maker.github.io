@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITE // NEXT-GEN GAMING SYNDICATE</title>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #030304;
+  --surface: #0a0607;
+  --surface-elevated: #14080a;
+  --red: #ff0a2b;
+  --red-dark: #8a0014;
+  --red-glow: rgba(255, 10, 43, 0.55);
+  --cyan-glitch: #00f0ff;
+  --text: #ffffff;
+  --text-dim: #9c9295;
+  --border: rgba(255, 10, 43, 0.22);
+  --clip-card: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  --clip-btn: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 85% 15%, rgba(255, 10, 43, 0.12) 0%, transparent 40%),
+    linear-gradient(rgba(255, 10, 43, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 10, 43, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+a { color: inherit; text-decoration: none; }
+
+/* =========================================================
+   MIND-BLOWING CYBER REACTOR BOOT LOADER
+   ========================================================= */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: #020203;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.85s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.6s ease;
+}
+#preloader.loaded {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.loader-grid {
+  position: absolute;
+  inset: -50%;
+  background-image: 
+    linear-gradient(to right, rgba(255, 10, 43, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 10, 43, 0.15) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(500px) rotateX(60deg);
+  animation: gridMove 3s linear infinite;
+}
+@keyframes gridMove {
+  0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+  100% { transform: perspective(500px) rotateX(60deg) translateY(60px); }
+}
+
+.reactor-core {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 35px;
+}
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+.ring-1 {
+  inset: 0;
+  border-top: 3px solid var(--red);
+  border-bottom: 3px solid var(--red);
+  box-shadow: 0 0 25px var(--red-glow);
+  animation: spinCW 1.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+}
+.ring-2 {
+  inset: 18px;
+  border-left: 3px solid #fff;
+  border-right: 3px solid var(--red);
+  animation: spinCCW 1.8s linear infinite;
+}
+.ring-3 {
+  inset: 36px;
+  border: 1px dashed var(--red);
+  animation: spinCW 4s linear infinite;
+}
+.core-center {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  color: #fff;
+  text-shadow: 0 0 15px var(--red);
+  letter-spacing: 2px;
+}
+@keyframes spinCW { 100% { transform: rotate(360deg); } }
+@keyframes spinCCW { 100% { transform: rotate(-360deg); } }
+
+.loader-brand {
+  font-family: 'Syncopate', sans-serif;
+  font-size: clamp(32px, 6vw, 54px);
+  font-weight: 700;
+  letter-spacing: 12px;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 12px;
+}
+.loader-status {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+.loader-bar-wrap {
+  width: min(380px, 80vw);
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--red);
+  box-shadow: 0 0 20px var(--red);
+  transition: width 0.1s linear;
+}
+
+/* =========================================================
+   TRUE CYBERPUNK GLITCH TEXT EFFECT FOR "ELITE"
+   ========================================================= */
+.glitch {
+  position: relative;
+  color: #fff;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 var(--red);
+  clip-path: inset(0 0 0 0);
+  animation: glitchAnim1 2.4s infinite linear alternate-reverse;
+}
+.glitch::after {
+  left: -2px;
+  text-shadow: 2px 0 var(--cyan-glitch);
+  clip-path: inset(0 0 0 0);
+  animation: glitchAnim2 1.9s infinite linear alternate-reverse;
+}
+@keyframes glitchAnim1 {
+  0% { clip-path: inset(12% 0 75% 0); transform: translate(-2px, 1px); }
+  15% { clip-path: inset(68% 0 12% 0); transform: translate(2px, -1px); }
+  30% { clip-path: inset(40% 0 42% 0); transform: translate(-1px, 2px); }
+  45% { clip-path: inset(82% 0 5% 0); transform: translate(3px, 0); }
+  60% { clip-path: inset(5% 0 80% 0); transform: translate(-2px, -1px); }
+  75% { clip-path: inset(50% 0 30% 0); transform: translate(1px, 1px); }
+  100% { clip-path: inset(22% 0 60% 0); transform: translate(-2px, 0); }
+}
+@keyframes glitchAnim2 {
+  0% { clip-path: inset(75% 0 8% 0); transform: translate(2px, -1px); }
+  20% { clip-path: inset(15% 0 65% 0); transform: translate(-3px, 1px); }
+  40% { clip-path: inset(55% 0 25% 0); transform: translate(2px, 2px); }
+  60% { clip-path: inset(8% 0 82% 0); transform: translate(-1px, -2px); }
+  80% { clip-path: inset(62% 0 18% 0); transform: translate(3px, 0); }
+  100% { clip-path: inset(30% 0 50% 0); transform: translate(-2px, 1px); }
+}
+
+/* =========================================================
+   HEADER & HUD NAVIGATION
+   ========================================================= */
+header {
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  background: rgba(3, 3, 4, 0.88);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  backdrop-filter: blur(18px);
+}
+header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 240px;
+  height: 2px;
+  background: var(--red);
+  box-shadow: 0 0 15px var(--red);
+}
+
+.logo {
+  font-family: 'Syncopate', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 5px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+.logo .red-letter {
+  color: var(--red);
+  text-shadow: 0 0 14px var(--red-glow);
+}
+
+nav { display: flex; gap: 6px; align-items: center; }
+nav button {
+  color: var(--text-dim);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 10px 14px;
+  position: relative;
+  transition: 0.25s ease;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+nav button:hover, nav button.active {
+  color: #fff;
+  background: rgba(255, 10, 43, 0.18);
+  text-shadow: 0 0 8px var(--red-glow);
+}
+nav button.active {
+  border-left: 2px solid var(--red);
+}
+
+.header-actions { display: flex; align-items: center; gap: 14px; }
+.cart-trigger {
+  background: var(--surface-elevated);
+  border: 1px solid var(--red);
+  color: #fff;
+  padding: 10px 18px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  clip-path: var(--clip-btn);
+  box-shadow: 0 0 18px rgba(255, 10, 43, 0.25);
+  transition: 0.25s;
+}
+.cart-trigger:hover {
+  background: var(--red);
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px var(--red-glow);
+}
+.cart-count {
+  background: #fff;
+  color: #000;
+  padding: 2px 7px;
+  font-weight: 900;
+  font-size: 11px;
+  border-radius: 2px;
+}
+.menu-btn { display: none; color: #fff; font-size: 26px; }
+
+/* =========================================================
+   PAGE TRANSITIONS & CONTAINERS
+   ========================================================= */
+main { flex: 1; }
+.page { display: none; }
+.page.active {
+  display: block;
+  animation: cyberReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes cyberReveal {
+  0% { opacity: 0; transform: translateY(22px) scale(0.99); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.container { width: min(1240px, 90%); margin: auto; }
+
+/* =========================================================
+   HERO SECTION WITH FLOATING HUD & VISUAL SHOWCASE
+   ========================================================= */
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #030304 18%, rgba(3, 3, 4, 0.78) 55%, rgba(255, 10, 43, 0.14) 100%),
+    url("https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1920&q=90") center/cover;
+  animation: slowZoom 22s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 50px;
+  align-items: center;
+  padding: 70px 0;
+}
+.hud-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: rgba(255, 10, 43, 0.14);
+  border-left: 3px solid var(--red);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--red);
+  margin-bottom: 22px;
+}
+.hud-tag .pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--red);
+  animation: pulseDot 1.2s infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(44px, 6.5vw, 82px);
+  font-weight: 900;
+  line-height: 1.02;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero h1 .highlight {
+  color: var(--red);
+  text-shadow: 0 0 30px var(--red-glow);
+}
+.hero p {
+  color: #cfc6c9;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+
+.hero-visual-frame {
+  position: relative;
+  clip-path: var(--clip-card);
+  border: 1px solid var(--red);
+  background: var(--surface);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 10, 43, 0.2);
+  animation: floatCard 5s ease-in-out infinite;
+}
+.hero-visual-frame img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.12) saturate(1.15);
+}
+.hero-visual-overlay {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 24px;
+  background: linear-gradient(to top, #030304 15%, transparent);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* CYBER BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: var(--red);
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  clip-path: var(--clip-btn);
+  box-shadow: 0 0 25px rgba(255, 10, 43, 0.4);
+  transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.btn:hover {
+  background: #ff2947;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 35px var(--red-glow);
+}
+.btn.outline {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+  margin-left: 14px;
+}
+.btn.outline:hover {
+  border-color: var(--red);
+  background: rgba(255, 10, 43, 0.15);
+  color: #fff;
+}
+
+/* =========================================================
+   SECTIONS & ANGLED CYBER CARDS
+   ========================================================= */
+.section { padding: 95px 0; }
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 50px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 22px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.section-header h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.section-header p { color: var(--text-dim); max-width: 520px; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+.cyber-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  clip-path: var(--clip-card);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cyber-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), transparent);
+  opacity: 0;
+  transition: 0.3s;
+  z-index: 5;
+}
+.cyber-card:hover {
+  transform: translateY(-10px);
+  background: var(--surface-elevated);
+  border-color: var(--red);
+  box-shadow: 0 20px 45px rgba(255, 10, 43, 0.18);
+}
+.cyber-card:hover::before { opacity: 1; }
+
+.card-img-wrap {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+}
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cyber-card:hover .card-img-wrap img {
+  transform: scale(1.1);
+}
+.card-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(3, 3, 4, 0.85);
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 5px 11px;
+}
+
+.card-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-body h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 19px;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+.card-body p {
+  color: var(--text-dim);
+  line-height: 1.65;
+  margin-bottom: 22px;
+  flex: 1;
+}
+
+.action-link {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.25s;
+}
+.action-link:hover { color: #fff; transform: translateX(6px); }
+
+/* PAGE HERO BANNER */
+.page-hero {
+  padding: 95px 0 70px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(120deg, #140507 0%, #030304 65%, #190609 100%);
+}
+.page-hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(36px, 5.5vw, 62px);
+  font-weight: 900;
+  margin: 12px 0 18px;
+}
+.page-hero p { color: var(--text-dim); max-width: 640px; font-size: 18px; line-height: 1.7; }
+
+/* ABOUT SPLIT & TELEMETRY */
+.split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+.split-img {
+  clip-path: var(--clip-card);
+  border: 1px solid var(--red);
+  overflow: hidden;
+}
+.split-img img { width: 100%; height: 440px; object-fit: cover; display: block; }
+.telemetry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
+.telemetry-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 22px;
+  clip-path: var(--clip-btn);
+}
+.telemetry-box strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  color: var(--red);
+  display: block;
+  text-shadow: 0 0 12px var(--red-glow);
+}
+.telemetry-box span { font-size: 12px; letter-spacing: 2px; color: var(--text-dim); }
+
+/* STORE PRICE ROW */
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.price-tag {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 21px;
+  font-weight: 900;
+  color: #fff;
+}
+.btn-sm { padding: 11px 18px; font-size: 10px; }
+
+/* EVENTS ROW */
+.event-row {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 28px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 26px 32px;
+  margin-bottom: 20px;
+  clip-path: var(--clip-card);
+  transition: 0.3s;
+}
+.event-row:hover {
+  border-color: var(--red);
+  background: var(--surface-elevated);
+  transform: translateX(8px);
+}
+.date-box {
+  background: rgba(255, 10, 43, 0.12);
+  border: 1px solid var(--red);
+  text-align: center;
+  padding: 16px;
+  clip-path: var(--clip-btn);
+}
+.date-box strong { font-family: 'Orbitron', sans-serif; font-size: 28px; color: var(--red); display: block; }
+.date-box span { font-size: 11px; letter-spacing: 2px; font-weight: 700; }
+
+/* FORM */
+.field { margin-bottom: 20px; }
+.field label {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+.field input, .field textarea, .field select {
+  width: 100%;
+  padding: 15px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: #fff;
+  outline: none;
+  transition: 0.25s;
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 16px rgba(255, 10, 43, 0.25);
+}
+.field textarea { min-height: 150px; resize: vertical; }
+.hp { position: absolute; left: -9999px; }
+.notice { margin-top: 14px; font-weight: 700; }
+.notice.ok { color: #00ff88; }
+.notice.err { color: var(--red); }
+
+/* =========================================================
+   SLIDE-OUT SHOPPING BASKET DRAWER
+   ========================================================= */
+.basket-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.35s ease;
+}
+.basket-overlay.open { opacity: 1; pointer-events: auto; }
+.basket-panel {
+  width: min(460px, 100%);
+  height: 100%;
+  background: #080405;
+  border-left: 2px solid var(--red);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.basket-overlay.open .basket-panel { transform: translateX(0); }
+.basket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.basket-top h3 { font-family: 'Orbitron', sans-serif; font-size: 20px; letter-spacing: 2px; }
+.basket-list { flex: 1; overflow-y: auto; padding: 22px 0; display: flex; flex-direction: column; gap: 14px; }
+.basket-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px;
+}
+.basket-item img { width: 64px; height: 64px; object-fit: cover; border: 1px solid var(--red); }
+.basket-item-details { flex: 1; }
+.basket-item-details h4 { font-family: 'Orbitron', sans-serif; font-size: 13px; margin-bottom: 4px; }
+.basket-item-details span { color: var(--red); font-weight: 700; font-size: 14px; }
+.qty-controls { display: flex; align-items: center; gap: 8px; }
+.qty-controls button {
+  width: 26px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 800;
+}
+.qty-controls button:hover { background: var(--red); }
+.basket-bottom { border-top: 1px solid var(--border); padding-top: 20px; }
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+.total-line span:last-child { color: var(--red); }
+
+/* TOAST NOTIFICATION */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--red);
+  border-left: 5px solid var(--red);
+  padding: 16px 24px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  z-index: 3000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+  transform: translateY(120px);
+  opacity: 0;
+  transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* MODAL DIALOG */
+dialog {
+  margin: auto;
+  background: #0a0506;
+  color: #fff;
+  border: 1px solid var(--red);
+  clip-path: var(--clip-card);
+  width: min(600px, 92%);
+  padding: 36px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(6px); }
+dialog img { width: 100%; height: 220px; object-fit: cover; margin-bottom: 20px; border: 1px solid var(--border); }
+dialog h3 { font-family: 'Orbitron', sans-serif; font-size: 22px; margin: 10px 0 14px; }
+dialog p { color: var(--text-dim); line-height: 1.75; margin-bottom: 24px; }
+
+/* FOOTER */
+footer {
+  background: #020203;
+  border-top: 1px solid var(--border);
+  padding: 38px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--text-dim);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 1024px) {
+  .hero-grid, .split-layout { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 780px) {
+  .menu-btn { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 84px;
+    left: 0;
+    right: 0;
+    background: #060304;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    border-bottom: 1px solid var(--red);
+  }
+  nav.open { display: flex; }
+  .grid-3, .telemetry-grid { grid-template-columns: 1fr; }
+  .event-row { grid-template-columns: 1fr; text-align: center; }
+  .btn.outline { margin-left: 0; margin-top: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MIND-BLOWING CYBER REACTOR LOADER -->
+<div id="preloader">
+  <div class="loader-grid"></div>
+  <div class="reactor-core">
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+    <div class="core-center" id="loaderPercent">0%</div>
+  </div>
+  <div class="loader-brand glitch" data-text="ELITE">ELITE</div>
+  <div class="loader-status" id="loaderText">INITIALIZING NEURAL INTERFACE...</div>
+  <div class="loader-bar-wrap">
+    <div class="loader-bar-fill" id="loaderBar"></div>
+  </div>
+</div>
+
+<!-- HEADER (8 PAGES ONLY) -->
+<header>
+  <button class="logo" type="button" onclick="showPage('home')">
+    <span class="glitch" data-text="ELITE">ELI<span class="red-letter">TE</span></span>
+  </button>
+
+  <nav id="mainNav">
+    <button type="button" data-page="home" class="active" onclick="showPage('home')">01. HOME</button>
+    <button type="button" data-page="about" onclick="showPage('about')">02. SYNDICATE</button>
+    <button type="button" data-page="games" onclick="showPage('games')">03. ARENA</button>
+    <button type="button" data-page="store" onclick="showPage('store')">04. ARMORY</button>
+    <button type="button" data-page="news" onclick="showPage('news')">05. INTEL</button>
+    <button type="button" data-page="clips" onclick="showPage('clips')">06. REPLAYS</button>
+    <button type="button" data-page="events" onclick="showPage('events')">07. TOURNAMENTS</button>
+    <button type="button" data-page="contact" onclick="showPage('contact')">08. COMMS</button>
+  </nav>
+
+  <div class="header-actions">
+    <button class="cart-trigger" type="button" onclick="toggleBasket()">
+      <span>BASKET</span>
+      <span class="cart-count" id="basketCount">0</span>
+    </button>
+    <button class="menu-btn" type="button" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- PAGE 1: HOME -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="hud-tag"><span class="pulse-dot"></span> SYSTEM ONLINE // SEASON 09</div>
+          <h1>UNLEASH YOUR <br><span class="highlight glitch" data-text="ELITE">ELITE</span> INSTINCT.</h1>
+          <p>Precision hardware, high-stakes competitive tournaments, and an unstoppable global gaming syndicate forged in crimson and obsidian.</p>
+          <div>
+            <button class="btn" type="button" onclick="showPage('store')">ENTER ARMORY ↗</button>
+            <button class="btn outline" type="button" onclick="showPage('events')">JOIN TOURNAMENTS</button>
+          </div>
+        </div>
+        <div class="hero-visual-frame">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85" alt="Pro Esports Stage">
+          <div class="hero-visual-overlay">
+            <div>
+              <div style="font-family:Orbitron; font-size:11px; color:var(--red); letter-spacing:2px;">FEATURED ARENA</div>
+              <div style="font-family:Orbitron; font-size:18px; font-weight:800;">CRIMSON MASTERS 2026</div>
+            </div>
+            <span class="card-badge" style="position:static;">LIVE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container section">
+      <div class="section-header">
+        <div>
+          <div class="hud-tag">COMMAND CENTER</div>
+          <h2>CORE SECTORS</h2>
+        </div>
+        <p>Navigate straight to pro-grade gear, live esports intel, and upcoming competitive brackets.</p>
+      </div>
+      <div class="grid-3">
+        <article class="cyber-card">
+          <div class="card-img-wrap">
+            <span class="card-badge">GEAR</span>
+            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80" alt="Red Backlit Mechanical Keyboard">
+          </div>
+          <div class="card-body">
+            <h3>THE ELITE ARMORY</h3>
+            <p>Zero-latency optical keyboards, featherweight wireless mice, and tactical apparel built for pro play.</p>
+            <button class="action-link" type="button" onclick="showPage('store')">EQUIP NOW →</button>
+          </div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap">
+            <span class="card-badge">COMPETE</span>
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Competitive Gaming Setup">
+          </div>
+          <div class="card-body">
+            <h3>ACTIVE ARENAS</h3>
+            <p>Squad up in Valorant, Call of Duty, Fortnite, and Rocket League with ranked community divisions.</p>
+            <button class="action-link" type="button" onclick="showPage('games')">EXPLORE GAMES →</button>
+          </div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap">
+            <span class="card-badge">HIGHLIGHTS</span>
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80" alt="Dual Monitor Gaming Rig">
+          </div>
+          <div class="card-body">
+            <h3>REPLAY VAULT</h3>
+            <p>Watch frame-perfect 1v5 clutches, tournament finals, and weekly community montage drops.</p>
+            <button class="action-link" type="button" onclick="showPage('clips')">WATCH CLIPS →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: ABOUT / SYNDICATE -->
+  <section class="page" id="about">
+    <div class="page-hero">
+      <div class="container">
+        <div class="hud-tag">IDENTITY // ORIGIN</div>
+        <h1>THE <span class="glitch" data-text="ELITE" style="color:var(--red);">ELITE</span> SYNDICATE</h1>
+        <p>We are more than a clan or storefront—we are a high-performance ecosystem engineered for competitive dominance.</p>
+      </div>
+    </div>
+    <div class="container section">
+      <div class="split-layout">
+        <div>
+          <div class="hud-tag">OUR DOCTRINE</div>
+          <h2 style="font-family:Orbitron; font-size:34px; margin-bottom:18px;">PRECISION. SPEED. VICTORY.</h2>
+          <p style="color:var(--text-dim); line-height:1.8; margin-bottom:16px;">Founded by competitive players and hardware engineers, ELITE bridges the gap between pro-level esports infrastructure and everyday passionate gamers.</p>
+          <p style="color:var(--text-dim); line-height:1.8;">Every piece of gear in our Armory is stress-tested in tournament environments, and every event we host is built to spotlight rising talent.</p>
+          <div class="telemetry-grid">
+            <div class="telemetry-box"><strong>320K+</strong><span>OPERATIVES</span></div>
+            <div class="telemetry-box"><strong>0.2ms</strong><span>INPUT RESPONSE</span></div>
+            <div class="telemetry-box"><strong>$150K</strong><span>PRIZES AWARDED</span></div>
+          </div>
+        </div>
+        <div class="split-img">
+          <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1000&q=85" alt="Red and Black Gaming Room">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: GAMES / ARENA -->
+  <section class="page" id="games">
+    <div class="page-hero">
+      <div class="container">
+        <div class="hud-tag">SUPPORTED TITLES</div>
+        <h1>COMBAT ARENAS</h1>
+        <p>Select your battlefield. Find verified teammates, scrim lobbies, and leaderboard tracking.</p>
+      </div>
+    </div>
+    <div class="container section">
+      <div class="grid-3">
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">TACTICAL FPS</span><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Valorant Arena"></div>
+          <div class="card-body"><h3>VALORANT</h3><p>5v5 character-based tactical shooter where precise gunplay meets lethal abilities.</p><button class="action-link" type="button" onclick="showPage('events')">FIND SCRIMS →</button></div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">ACTION FPS</span><img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80" alt="Call of Duty"></div>
+          <div class="card-body"><h3>CALL OF DUTY</h3><p>High-velocity close-quarters combat, Warzone squads, and weekly kill-race brackets.</p><button class="action-link" type="button" onclick="showPage('events')">FIND SCRIMS →</button></div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">BATTLE ROYALE</span><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Fortnite"></div>
+          <div class="card-body"><h3>FORTNITE</h3><p>Zero Build and Competitive Arena custom keys hosted every weekend for ELITE members.</p><button class="action-link" type="button" onclick="showPage('events')">FIND SCRIMS →</button></div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">VEHICULAR</span><img src="https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=800&q=80" alt="Rocket League"></div>
+          <div class="card-body"><h3>ROCKET LEAGUE</h3><p>Supersonic acrobatic rocket-powered battle-cars in high-speed 3v3 tournaments.</p><button class="action-link" type="button" onclick="showPage('events')">FIND SCRIMS →</button></div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">SANDBOX</span><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=800&q=80" alt="Minecraft"></div>
+          <div class="card-body"><h3>MINECRAFT</h3><p>Custom PvP duels, faction warfare, and private community survival realms.</p><button class="action-link" type="button" onclick="showPage('events')">FIND SCRIMS →</button></div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">SIM RACING</span><img src="https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=800&q=80" alt="Sim Racing"></div>
+          <div class="card-body"><h3>APEX LEGENDS</h3><p>Fast-paced squad movement and ranked Predator grind lobbies.</p><button class="action-link" type="button" onclick="showPage('events')">FIND SCRIMS →</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: STORE / ARMORY (WITH BASKET) -->
+  <section class="page" id="store">
+    <div class="page-hero">
+      <div class="container">
+        <div class="hud-tag">TACTICAL SUPPLY</div>
+        <h1>THE <span class="glitch" data-text="ELITE" style="color:var(--red);">ELITE</span> ARMORY</h1>
+        <p>Pro-grade crimson & obsidian hardware engineered for maximum speed, accuracy, and endurance.</p>
+      </div>
+    </div>
+    <div class="container section">
+      <div class="grid-3" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: NEWS / INTEL -->
+  <section class="page" id="news">
+    <div class="page-hero">
+      <div class="container">
+        <div class="hud-tag">ENCRYPTED FEED</div>
+        <h1>GAMING INTEL</h1>
+        <p>Patch breakdowns, pro roster transfers, and next-gen hardware benchmarks.</p>
+      </div>
+    </div>
+    <div class="container section">
+      <div class="grid-3">
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">ESPORTS</span><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Esports"></div>
+          <div class="card-body">
+            <h3>THE RISE OF 540HZ MONITORS</h3>
+            <p>How ultra-high refresh rate panels are giving pro FPS players a measurable reaction advantage.</p>
+            <button class="action-link" type="button" onclick="openStory(0)">DECRYPT FILE →</button>
+          </div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">HARDWARE</span><img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=800&q=80" alt="Mouse"></div>
+          <div class="card-body">
+            <h3>8000HZ POLLING EXPLAINED</h3>
+            <p>Why sub-millisecond wireless reporting is replacing wired mice on championship stages.</p>
+            <button class="action-link" type="button" onclick="openStory(1)">DECRYPT FILE →</button>
+          </div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">META</span><img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=800&q=80" alt="Squad"></div>
+          <div class="card-body">
+            <h3>SEASON 09 RANKED OVERHAUL</h3>
+            <p>Everything you need to know about the upcoming matchmaking reset and new map rotations.</p>
+            <button class="action-link" type="button" onclick="openStory(2)">DECRYPT FILE →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: CLIPS / REPLAYS -->
+  <section class="page" id="clips">
+    <div class="page-hero">
+      <div class="container">
+        <div class="hud-tag">COMBAT ARCHIVE</div>
+        <h1>REPLAY VAULT</h1>
+        <p>Insane clutches, pixel-perfect flicks, and top community highlights.</p>
+      </div>
+    </div>
+    <div class="container section">
+      <div class="grid-3">
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">01:42 // 4K 60FPS</span><img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80" alt="Clutch"></div>
+          <div class="card-body"><h3>1V5 OVERTIME ACE CLUTCH</h3><p>Captured during the ELITE Invitational Semi-Finals with 0.4 seconds left on the spike.</p><a class="action-link" href="https://www.youtube.com/" target="_blank" rel="noopener">PLAY REPLAY →</a></div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">03:15 // MONTAGE</span><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="Montage"></div>
+          <div class="card-body"><h3>CRIMSON SYNDICATE FRAGMOVIE</h3><p>The top 25 community-submitted sniper shots and aerial goals of the month.</p><a class="action-link" href="https://www.youtube.com/" target="_blank" rel="noopener">PLAY REPLAY →</a></div>
+        </article>
+        <article class="cyber-card">
+          <div class="card-img-wrap"><span class="card-badge">02:08 // CHAOS</span><img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80" alt="Squad Fails"></div>
+          <div class="card-body"><h3>LATE NIGHT SQUAD CHAOS</h3><p>Unfiltered voice comms and hilarious physics moments from our Discord game nights.</p><a class="action-link" href="https://www.youtube.com/" target="_blank" rel="noopener">PLAY REPLAY →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 7: EVENTS / TOURNAMENTS -->
+  <section class="page" id="events">
+    <div class="page-hero">
+      <div class="container">
+        <div class="hud-tag">COMPETITIVE SCHEDULE</div>
+        <h1>TOURNAMENTS</h1>
+        <p>Register your roster, lock in your seed, and compete for cash prizes and exclusive Armory gear.</p>
+      </div>
+    </div>
+    <div class="container section">
+      <div class="event-row">
+        <div class="date-box"><strong>18</strong><span>DEC</span></div>
+        <div>
+          <h3 style="font-family:Orbitron; font-size:20px; margin-bottom:6px;">ELITE CRIMSON CUP // $5,000 PRIZE POOL</h3>
+          <p style="color:var(--text-dim);">5v5 Double Elimination Bracket • Open Registration for Verified Squads</p>
+        </div>
+        <button class="btn" type="button" onclick="registerEvent('ELITE Crimson Cup')">REGISTER SQUAD</button>
+      </div>
+      <div class="event-row">
+        <div class="date-box"><strong>24</strong><span>DEC</span></div>
+        <div>
+          <h3 style="font-family:Orbitron; font-size:20px; margin-bottom:6px;">MIDNIGHT WARZONE KILL-RACE</h3>
+          <p style="color:var(--text-dim);">Trios Custom Lobby • Top 3 Squads Win ELITE Phantom Wireless Mice</p>
+        </div>
+        <button class="btn" type="button" onclick="registerEvent('Midnight Warzone Kill-Race')">ENTER LOBBY</button>
+      </div>
+      <div class="event-row">
+        <div class="date-box"><strong>04</strong><span>JAN</span></div>
+        <div>
+          <h3 style="font-family:Orbitron; font-size:20px; margin-bottom:6px;">COMMUNITY SHOWMATCH & GIVEAWAY</h3>
+          <p style="color:var(--text-dim);">Live Streamed Watch Party • Free Store Vouchers Dropped Every 30 Minutes</p>
+        </div>
+        <button class="btn" type="button" onclick="registerEvent('Community Showmatch')">CLAIM PASS</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 8: CONTACT / COMMS -->
+  <section class="page" id="contact">
+    <div class="page-hero">
+      <div class="container">
+        <div class="hud-tag">DIRECT UPLINK</div>
+        <h1>COMMS & FEEDBACK</h1>
+        <p>Transmit tournament registrations, Armory support inquiries, or partnership proposals.</p>
+      </div>
+    </div>
+    <div class="container section">
+      <div class="split-layout">
+        <div>
+          <div class="hud-tag">SIGNAL CHANNELS</div>
+          <h2 style="font-family:Orbitron; font-size:32px; margin-bottom:16px;">CONNECT WITH COMMAND.</h2>
+          <p style="color:var(--text-dim); line-height:1.8; margin-bottom:26px;">Our support operatives respond within 24 hours. Use the encrypted form to register your team or send feedback.</p>
+          <div class="telemetry-box" style="margin-bottom:16px;">
+            <strong style="font-size:18px;">DISCORD.GG/ELITE</strong>
+            <span>24/7 LIVE VOICE & LFG CHANNELS</span>
+          </div>
+          <div class="telemetry-box">
+            <strong style="font-size:18px;">TWITCH.TV/ELITE_LIVE</strong>
+            <span>OFFICIAL TOURNAMENT BROADCASTS</span>
+          </div>
+        </div>
+        <form id="commsForm" novalidate>
+          <div class="hp"><input type="text" id="honey" tabindex="-1" autocomplete="off"></div>
+          <div class="field"><label for="cName">GAMERTAG / NAME</label><input id="cName" placeholder="Enter your handle" required></div>
+          <div class="field"><label for="cEmail">EMAIL ADDRESS</label><input id="cEmail" type="email" placeholder="operative@domain.com" required></div>
+          <div class="field"><label for="cTopic">TRANSMISSION TYPE</label>
+            <select id="cTopic">
+              <option>Tournament Registration</option>
+              <option>Armory Order Support</option>
+              <option>Sponsorship / Partnership</option>
+              <option>Platform Feedback</option>
+            </select>
+          </div>
+          <div class="field"><label for="cMsg">MESSAGE PAYLOAD</label><textarea id="cMsg" placeholder="Enter your message..." required></textarea></div>
+          <button class="btn" type="submit" id="sendBtn">TRANSMIT MESSAGE ↗</button>
+          <div class="notice" id="commsNotice"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SLIDE-OUT SHOPPING BASKET -->
+<div class="basket-overlay" id="basketOverlay" onclick="if(event.target===this) toggleBasket()">
+  <div class="basket-panel">
+    <div class="basket-top">
+      <h3>ARMORY BASKET</h3>
+      <button type="button" style="color:#fff; font-size:26px;" onclick="toggleBasket()">✕</button>
+    </div>
+    <div class="basket-list" id="basketList"></div>
+    <div class="basket-bottom">
+      <div class="total-line">
+        <span>TOTAL</span>
+        <span id="basketTotal">$0.00</span>
+      </div>
+      <button class="btn" style="width:100%;" type="button" onclick="checkoutBasket()">COMPLETE ORDER ↗</button>
+    </div>
+  </div>
+</div>
+
+<!-- INTEL MODAL -->
+<dialog id="intelModal">
+  <img id="mImg" src="" alt="Intel visual">
+  <div class="hud-tag" id="mTag"></div>
+  <h3 id="mTitle"></h3>
+  <p id="mBody"></p>
+  <button class="btn outline" style="margin-left:0;" type="button" onclick="document.getElementById('intelModal').close()">CLOSE FILE</button>
+</dialog>
+
+<!-- TOAST ALERT -->
+<div class="toast" id="toastAlert">ITEM ADDED TO BASKET</div>
+
+<footer>
+  <div class="logo" style="font-size:20px;">
+    <span class="glitch" data-text="ELITE">ELI<span class="red-letter">TE</span></span>
+  </div>
+  <span>CRIMSON & OBSIDIAN GAMING SYNDICATE</span>
+  <span>© 2026 ELITE. ALL RIGHTS RESERVED.</span>
+</footer>
+
+<script>
+/* =========================================================
+   1. CYBER REACTOR PRELOADER SEQUENCE
+   ========================================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  const preloader = document.getElementById('preloader');
+  const bar = document.getElementById('loaderBar');
+  const pct = document.getElementById('loaderPercent');
+  const txt = document.getElementById('loaderText');
+
+  const stages = [
+    { at: 15, msg: "LOADING CRIMSON SHADERS..." },
+    { at: 45, msg: "SYNCING ARMORY INVENTORY..." },
+    { at: 75, msg: "ESTABLISHING ARENA UPLINK..." },
+    { at: 95, msg: "ACCESS GRANTED // WELCOME TO ELITE" }
+  ];
+
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += Math.floor(Math.random() * 7) + 3;
+    if (progress >= 100) progress = 100;
+
+    bar.style.width = progress + '%';
+    pct.textContent = progress + '%';
+
+    const stage = stages.find(s => progress >= s.at && progress < s.at + 25);
+    if (stage) txt.textContent = stage.msg;
+
+    if (progress === 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        preloader.classList.add('loaded');
+      }, 450);
+    }
+  }, 45);
+});
+
+/* =========================================================
+   2. NAVIGATION (8 PAGES)
+   ========================================================= */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('#mainNav button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.page === id);
+  });
+
+  document.getElementById('mainNav').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMenu() {
+  document.getElementById('mainNav').classList.toggle('open');
+}
+
+function registerEvent(eventName) {
+  showPage('contact');
+  document.getElementById('cTopic').value = 'Tournament Registration';
+  document.getElementById('cMsg').value = `Requesting roster slot for: ${eventName}. Squad Name: `;
+}
+
+/* =========================================================
+   3. ARMORY STORE & SHOPPING BASKET
+   ========================================================= */
+const products = [
+  { id: 1, name: "ELITE APEX PRO KEYBOARD", category: "PERIPHERAL", price: 159.99, img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80", desc: "Hot-swappable crimson optical switches with aircraft-grade aluminum frame." },
+  { id: 2, name: "PHANTOM ULTRA-LIGHT MOUSE", category: "PERIPHERAL", price: 94.99, img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=800&q=80", desc: "49g honeycomb-free shell with 30K DPI sensor and 8000Hz wireless dongle." },
+  { id: 3, name: "SONAR 7.1 PRO HEADSET", category: "AUDIO", price: 129.99, img: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80", desc: "50mm graphene drivers with studio-grade detachable boom microphone." },
+  { id: 4, name: "OBSIDIAN STEALTH HOODIE", category: "APPAREL", price: 69.99, img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80", desc: "450GSM heavyweight black fleece with metallic crimson ELITE emblem." },
+  { id: 5, name: "CRIMSON GLASS MOUSEPAD", category: "SURFACE", price: 49.99, img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80", desc: "Micro-etched tempered glass surface for effortless zero-friction flicks." },
+  { id: 6, name: "TITAN CARBON THRONE", category: "FURNITURE", price: 349.99, img: "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=800&q=80", desc: "4D magnetic armrests, cold-cure lumbar support, and crimson stitching." }
+];
+
+const productGrid = document.getElementById('productGrid');
+productGrid.innerHTML = products.map(p => `
+  <article class="cyber-card">
+    <div class="card-img-wrap">
+      <span class="card-badge">${p.category}</span>
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      <div class="price-row">
+        <span class="price-tag">$${p.price.toFixed(2)}</span>
+        <button class="btn btn-sm" type="button" onclick="addToBasket(${p.id})">+ BASKET</button>
+      </div>
+    </div>
+  </article>
+`).join('');
+
+let basket = [];
+
+function toggleBasket() {
+  document.getElementById('basketOverlay').classList.toggle('open');
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toastAlert');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+function addToBasket(id) {
+  const item = products.find(p => p.id === id);
+  const existing = basket.find(b => b.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    basket.push({ ...item, qty: 1 });
+  }
+  renderBasket();
+  showToast(`ADDED: ${item.name}`);
+}
+
+function changeQty(id, delta) {
+  const entry = basket.find(b => b.id === id);
+  if (!entry) return;
+  entry.qty += delta;
+  if (entry.qty <= 0) {
+    basket = basket.filter(b => b.id !== id);
+  }
+  renderBasket();
+}
+
+function renderBasket() {
+  const list = document.getElementById('basketList');
+  const countEl = document.getElementById('basketCount');
+  const totalEl = document.getElementById('basketTotal');
+
+  let totalQty = 0;
+  let totalCost = 0;
+
+  if (basket.length === 0) {
+    list.innerHTML = `<div style="text-align:center; color:var(--text-dim); padding:60px 0; font-family:Orbitron; font-size:13px;">YOUR ARMORY BASKET IS EMPTY</div>`;
+  } else {
+    list.innerHTML = basket.map(item => `
+      <div class="basket-item">
+        <img src="${item.img}" alt="${item.name}">
+        <div class="basket-item-details">
+          <h4>${item.name}</h4>
+          <span>$${(item.price * item.qty).toFixed(2)}</span>
+        </div>
+        <div class="qty-controls">
+          <button type="button" onclick="changeQty(${item.id}, -1)">-</button>
+          <span>${item.qty}</span>
+          <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  basket.forEach(b => {
+    totalQty += b.qty;
+    totalCost += b.price * b.qty;
+  });
+
+  countEl.textContent = totalQty;
+  totalEl.textContent = `$${totalCost.toFixed(2)}`;
+}
+
+function checkoutBasket() {
+  if (basket.length === 0) {
+    showToast("BASKET IS EMPTY");
+    return;
+  }
+  const total = document.getElementById('basketTotal').textContent;
+  basket = [];
+  renderBasket();
+  toggleBasket();
+  showToast(`ORDER CONFIRMED (${total}) // DISPATCHING`);
+}
+
+renderBasket();
+
+/* =========================================================
+   4. INTEL MODAL
+   ========================================================= */
+const intelFiles = [
+  { tag: "ESPORTS TECH", title: "THE RISE OF 540HZ MONITORS", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85", body: "Ultra-fast TN and OLED panels pushing 540Hz refresh rates drastically reduce motion blur and frame persistence, allowing elite players to track rapid strafes with crystal clarity." },
+  { tag: "PERIPHERALS", title: "8000HZ POLLING EXPLAINED", img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=900&q=85", body: "Traditional gaming mice report position every 1 millisecond (1000Hz). Modern 8K wireless controllers transmit 8 times per millisecond, eliminating micro-stutter on high-refresh displays." },
+  { tag: "COMPETITIVE META", title: "SEASON 09 RANKED OVERHAUL", img: "https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=900&q=85", body: "Season 09 introduces stricter MMR calibration, solo/duo queue protection, and exclusive crimson weapon finishes for operatives reaching the top 500 leaderboard." }
+];
+
+function openStory(idx) {
+  const s = intelFiles[idx];
+  document.getElementById('mImg').src = s.img;
+  document.getElementById('mTag').textContent = s.tag;
+  document.getElementById('mTitle').textContent = s.title;
+  document.getElementById('mBody').textContent = s.body;
+  document.getElementById('intelModal').showModal();
+}
+
+/* =========================================================
+   5. COMMS FORM HANDLER
+   ========================================================= */
+document.getElementById('commsForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (document.getElementById('honey').value) return;
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const msg = document.getElementById('cMsg').value.trim();
+  const notice = document.getElementById('commsNotice');
+
+  if (!name || !email || !msg) {
+    notice.textContent = "ERROR: ALL TRANSMISSION FIELDS REQUIRED.";
+    notice.className = "notice err";
+    return;
+  }
+  notice.textContent = `TRANSMISSION RECEIVED, ${name.toUpperCase()}. COMMAND WILL RESPOND SHORTLY.`;
+  notice.className = "notice ok";
+  this.reset();
+});
+</script>
+</body>
+</html>
